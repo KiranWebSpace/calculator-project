@@ -1,0 +1,141 @@
+<!--make calculator using html css javascript and if angular js
+can't i use v insed of value-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <style>
+        body
+        {
+            padding: 20px;
+            background-color: rgb(196, 73, 203) ;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header h1{
+            color: white;
+            font-style: italic;
+            white-space: nowrap;/*keep text in one line*/
+            overflow: hidden;/*hide text until it's typed*/
+            border-right: 3px solid white;/*blinking cursor*/
+            width:0;
+            animation: typing 4s steps(35,end) forwards, blink 0.7s step-end infinite;  
+        }
+        @keyframes typing{
+            from{width: 0;}
+            to{width: 100%;}
+        }
+        @keyframes blink{
+            50%{ border-color:transparent ;}
+        }
+        /* nav ul li{
+            display: inline;
+            text-align: center; 
+            color: white; 
+        } */
+        table{
+            border: solid black 2px;
+            overflow: hidden;
+            /*size of table*/
+        }
+        tr td{
+            border: solid black 2px;
+            text-align: left;
+            background: greenyellow;
+        }
+        td button{
+            color: green;
+        }
+        button:hover
+        {
+            background-color: rgb(24, 109, 24);
+            color: whitesmoke;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body><!--want text come one by one after coming pop-pop-->
+    <header><h1>So, What you want to calculate...</h1></header>
+    <!-- <nav>
+        <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Help</li>
+        </ul>
+    </nav> -->
+    <main>
+        <section>
+            <div class="main">
+                <div class="calculator" id="calculator" style="display: none;">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td colspan="4"><input type="text" id="result" placeholder="0" readonly></td>
+                            </tr>
+                            <tr>
+                                <td><button onclick="appendValue('1')">1</button></td>
+                                <td><button onclick="appendValue('2')">2</button></td>
+                                <td><button onclick="appendValue('3')">3</button></td>
+                                <td><button nan onclick="appendValue('/')">/</button></td>
+                            </tr>
+                            <tr>
+                                <td><button onclick="appendValue('4')">4</button></td>
+                                <td><button onclick="appendValue('5')">5</button></td>
+                                <td><button onclick="appendValue('6')">6</button></td>
+                                <td><button onclick="appendValue('*')">*</button></td>
+                            </tr>
+                            <tr>
+                                <td><button onclick="appendValue('7')">7</button></td>
+                                <td><button onclick="appendValue('8')">8</button></td>
+                                <td><button onclick="appendValue('9')">9</button></td>
+                                <td><button onclick="appendValue('-')">-</button></td>
+                            </tr>
+                            <tr>
+                                <td style="background: red;"><button onclick="clearDisplay()">C</button></td>
+                                <td><button onclick="appendValue('0')">0</button></td>
+                                <td><button onclick="appendValue('.')">.</button></td>
+                                <td><button onclick="appendValue('+')">+</button></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="text-align: center;"><button onclick="calculate()">=</button></td><!--run math using javascript eval() method-->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer></footer>
+    <script>
+        setTimeout(function(){
+            document.getElementById('calculator').style.display='block';
+        },4000);/* setout wait for 4000ms= 4s then set dispaly to block(for visible)*/
+        let display =document.getElementById('result') ;
+
+        function appendValue(value)
+        {
+            display.value+=value;
+        }
+
+        function calculate()
+        {
+            try{
+                display.value=eval(display.value);
+            }
+            catch(e)
+            {
+                display.value = 'Error' ;
+            }
+        }
+
+        function clearDisplay()
+        {
+            display.value='';
+        }
+    </script>
+</body>
+</html>
